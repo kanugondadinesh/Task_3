@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Account Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Bank Account Management System</h1>
+
+    <div class="card">
+      <h2 id="formTitle">Create Bank Account</h2>
+      <form id="accountForm">
+        <input type="hidden" id="accountId" />
+        <div class="form-grid">
+          <input type="text" id="accountHolderName" placeholder="Account Holder Name" required />
+          <input type="text" id="accountNumber" placeholder="Account Number (Unique)" required />
+          <input type="text" id="accountType" placeholder="Account Type (Savings/Current)" required />
+          <input type="text" id="branchName" placeholder="Branch Name" required />
+          <input type="number" step="0.01" id="balance" placeholder="Balance" required />
+          <input type="date" id="openingDate" required />
+        </div>
+        <div class="btn-group">
+          <button type="submit" id="submitBtn">Save</button>
+          <button type="button" class="secondary" onclick="resetForm()">Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Get Account By ID</h2>
+      <div class="search-bar">
+        <input type="number" id="searchId" placeholder="Enter Account ID" />
+        <button type="button" onclick="getById()">Get</button>
+        <button type="button" class="secondary" onclick="loadAccounts()">Show All</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Holder Name</th>
+            <th>Account No</th>
+            <th>Type</th>
+            <th>Branch</th>
+            <th>Balance</th>
+            <th>Opening Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="accountTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
